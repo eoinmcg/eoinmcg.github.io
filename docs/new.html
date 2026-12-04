@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eoin McGrath | Freelance Full-Stack &amp; Laravel Developer</title>
+<meta name="description" content="Freelance senior full-stack developer with 20+ years of experience. I modernise Laravel apps, build web products and create privacy-first browser tools.">
+<meta name="author" content="Eoin McGrath">
+<link rel="canonical" href="https://eoinmcgrath.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e1d2b'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23f0709f'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0e1d2b">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="Eoin McGrath">
+<meta property="og:url" content="https://eoinmcgrath.com/">
+<meta property="og:title" content="Eoin McGrath | Freelance Full-Stack &amp; Laravel Developer">
+<meta property="og:description" content="Freelance senior developer building privacy-first web tools and helping SaaS teams modernise apps, launch products and ship difficult features.">
+<meta property="og:image" content="https://eoinmcgrath.com/i/profile.jpeg">
+<meta property="og:image:alt" content="Portrait of Eoin McGrath">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Eoin McGrath | Freelance Full-Stack &amp; Laravel Developer">
+<meta name="twitter:description" content="Freelance full-stack developer. Modernising Laravel apps, shipping new products, and building privacy-first browser tools.">
+<meta name="twitter:image" content="https://eoinmcgrath.com/i/profile.jpeg">
+
+<script
+  defer
+  src="https://cloud.umami.is/script.js"
+  data-website-id="6a7a59ee-cea7-4517-8aac-1aa3347fb5da"
+  data-domains="eoinmcgrath.com"
+></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://eoinmcgrath.com/#person",
+      "name": "Eoin McGrath",
+      "jobTitle": "Freelance Senior Full-Stack Developer",
+      "description": "Independent full-stack developer and former CTO. Focused contract development, legacy app modernisation, new products and privacy-first browser applications.",
+      "url": "https://eoinmcgrath.com/",
+      "email": "mailto:hi@eoinmcgrath.com",
+      "image": "https://eoinmcgrath.com/i/profile.jpeg",
+      "knowsAbout": ["Laravel", "PHP", "Vue", "React", "Nuxt", "PDF generation", "Offline-first web applications", "Browser-based AI", "Web application development"],
+      "sameAs": [
+        "https://www.linkedin.com/in/eoinmcg/",
+        "https://github.com/eoinmcg"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://eoinmcgrath.com/#website",
+      "url": "https://eoinmcgrath.com/",
+      "name": "Eoin McGrath",
+      "inLanguage": "en",
+      "publisher": {"@id": "https://eoinmcgrath.com/#person"}
+    }
+  ]
+}
+</script>
+
+<link
+  rel="preload"
+  href="/fonts/bricolage.woff2"
+  as="font"
+  type="font/woff2"
+  crossorigin
+>
+<link rel="stylesheet" href="/base.css">
+<style>
+/* Homepage layout, WebGL stage, and strict 3-size body scale */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 90% 65% at 72% 28%, rgba(30, 68, 96, 0.55) 0%, transparent 70%),
+    linear-gradient(180deg, #102436 0%, #0a1622 55%, #050b12 100%);
+}
+
+#bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#bg.on { opacity: 1; }
+
+main {
+  position: relative;
+  z-index: 1;
+  overflow-x: clip;
+}
+
+.nav-cta {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 200ms cubic-bezier(0.22, 1, 0.36, 1), visibility 200ms;
+}
+.past .nav-cta {
+  opacity: 1;
+  visibility: visible;
+}
+nav .nav-cta a {
+  color: var(--accent);
+  font-weight: 600;
+}
+nav .nav-cta a:hover { color: var(--ink); }
+
+/* Opening hero: full-width architectural scale over live WebGL field */
+.hero {
+  min-height: calc(100dvh - 4.25rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2.5rem 0 5rem;
+}
+
+.status {
+  margin: 0 0 1.75rem;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--mute);
+}
+
+.status .ch {
+  display: inline-block;
+  white-space: pre;
+  transform-origin: 50% 65%;
+  will-change: transform, text-shadow, color;
+  animation: char-ripple 7s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+
+@keyframes char-ripple {
+  0%, 78% {
+    color: var(--mute);
+    transform: scale(1);
+    text-shadow: 0 0 0 rgba(142, 202, 230, 0);
+  }
+  84% {
+    color: var(--ink);
+    transform: scale(1.08);
+    text-shadow: 0 0 12px rgba(142, 202, 230, 0.55);
+  }
+  92%, 100% {
+    color: var(--mute);
+    transform: scale(1);
+    text-shadow: 0 0 0 rgba(142, 202, 230, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status .ch {
+    animation: none;
+    transform: none;
+    text-shadow: none;
+    color: var(--mute);
+  }
+}
+
+.me {
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid rgba(240, 237, 230, 0.25);
+}
+
+h1 {
+  font: 500 clamp(3rem, 7vw, 6rem)/0.98 var(--serif);
+  letter-spacing: -0.03em;
+  margin: 0 0 1.75rem;
+  max-width: 15ch;
+  text-wrap: balance;
+}
+.me-inline {
+  display: inline-block;
+  width: 1.05em;
+  height: 1.05em;
+  border-radius: 50%;
+  object-fit: cover;
+  vertical-align: -0.1em;
+  margin-inline: 0.14em 0.18em;
+  border: 2px solid rgba(240, 237, 230, 0.35);
+  box-shadow: 0 8px 24px rgba(3, 8, 15, 0.45);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+h1:hover .me-inline {
+  transform: scale(1.06) rotate(-3deg);
+  border-color: #000;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0.65;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.js .hero > * {
+  animation: rise 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+.hero > :nth-child(2) { --i: 1; }
+.hero > :nth-child(3) { --i: 2; }
+.hero > :nth-child(4) { --i: 3; }
+
+.lede {
+  font-size: var(--text-body);
+  line-height: 1.65;
+  color: var(--mute);
+  max-width: 44ch;
+  margin: 0 0 2.25rem;
+}
+.lede strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Sections & consistent 3-size hierarchy */
+section {
+  padding: 5.5rem 0;
+  border-top: 1px solid var(--rule);
+  background: var(--surface-alt);
+}
+#work {
+  background: linear-gradient(180deg, rgba(8, 17, 27, 0.45) 0%, rgba(8, 17, 27, 0.82) 100%);
+}
+#proof {
+  background: rgba(14, 31, 47, 0.55);
+}
+
+h2 {
+  font: 500 clamp(2.1rem, 4.2vw, 3.25rem)/1.06 var(--serif);
+  letter-spacing: -0.025em;
+  margin: 0 0 2.5rem;
+}
+
+h3 {
+  font: 600 var(--text-heading)/1.25 var(--serif);
+  letter-spacing: -0.015em;
+  margin: 0 0 0.6rem;
+}
+
+p {
+  max-width: 65ch;
+  margin: 0 0 1rem;
+}
+p:last-child { margin-bottom: 0; }
+
+/* Selected work: preserves exact order (beePDF -> Walktober -> Beacon) without card-in-card cages */
+.work-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+.work-intro h2 { margin: 0; }
+.work-intro p {
+  color: var(--mute);
+  max-width: 46ch;
+}
+
+.project-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+  padding-top: 3.5rem;
+  border-top: 1px solid var(--rule);
+}
+.project:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.project-media {
+  min-width: 0;
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  border-radius: 0.6rem;
+  background: #102536;
+  box-shadow: inset 0 1px 0 rgba(240, 237, 230, 0.08);
+}
+.project-media--forest {
+  background: #142c2b;
+}
+
+.browser-shot {
+  overflow: hidden;
+  border-radius: 6px;
+  background: #0d1b28;
+  box-shadow: 0 18px 40px rgba(2, 7, 13, 0.55);
+}
+
+.browser-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  height: 30px;
+  padding: 0 48px;
+  background: #182c3c;
+  border-bottom: 1px solid var(--rule);
+}
+
+.browser-dots {
+  position: absolute;
+  left: 12px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow:
+    12px 0 #8ecae6,
+    24px 0 #516779;
+}
+
+.browser-url {
+  overflow: hidden;
+  color: var(--mute);
+  font-size: var(--text-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.browser-shot img,
+.project-media > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+.browser-shot img { border-radius: 0; }
+
+.project-body {
+  min-width: 0;
+}
+
+.project-meta {
+  color: var(--line);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  margin: 0 0 0.65rem;
+}
+
+.project h3 {
+  font: 500 clamp(1.85rem, 3.2vw, 2.5rem)/1.1 var(--serif);
+  letter-spacing: -0.02em;
+  margin: 0 0 1rem;
+}
+
+.project-body p:not(.project-meta) {
+  color: var(--mute);
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin-top: 1.5rem;
+  font-size: var(--text-sm);
+}
+.project-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+  text-decoration-color: var(--rule);
+}
+.project-links a:hover { text-decoration-color: var(--accent); }
+.project-links a.secondary {
+  color: var(--mute);
+  font-weight: 500;
+}
+.project-links a.secondary:hover { color: var(--accent); }
+
+/* Award & experiment strip */
+.more-work {
+  margin-top: 3.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  color: var(--mute);
+  font-size: var(--text-body);
+}
+.more-work strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.more-work a {
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  text-decoration-color: var(--rule);
+}
+.more-work a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+/* Services: 2x2 grid for crisp visual pacing */
+.section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  align-items: end;
+  gap: 1.5rem 3rem;
+  margin-bottom: 3rem;
+}
+.section-head h2 { margin: 0; }
+.section-head p { color: var(--mute); max-width: 52ch; }
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.25rem 3.5rem;
+}
+.services-grid > div {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+.services-grid p { color: var(--mute); }
+
+/* Proof strip: single 3-column row on desktop */
+.big {
+  font: 500 clamp(1.6rem, 2.8vw, 2.3rem)/1.25 var(--serif);
+  letter-spacing: -0.02em;
+  max-width: 42ch;
+  margin: 0 0 3rem;
+}
+
+.facts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem 2.5rem;
+}
+.facts li {
+  color: var(--mute);
+  font-size: var(--text-body);
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+.facts b {
+  display: block;
+  color: var(--ink);
+  font: 500 clamp(2rem, 3.2vw, 2.75rem)/1.05 var(--serif);
+  letter-spacing: -0.02em;
+  margin-bottom: 0.45rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Approach: 3-column grid including clean handover */
+.approach-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem 2.75rem;
+}
+.approach-grid > div {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+.approach-grid p { color: var(--mute); }
+
+/* Contact */
+.contact { padding-bottom: 6rem; }
+.contact-wrap {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  align-items: start;
+  gap: 2rem;
+}
+.contact h2 {
+  max-width: 16ch;
+  margin-bottom: 1.25rem;
+}
+.contact .me-lg {
+  width: 6.5rem;
+  height: 6.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid rgba(240, 237, 230, 0.25);
+}
+.contact .note {
+  color: var(--mute);
+  margin-bottom: 1.75rem;
+}
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem 1.15rem;
+}
+.mail {
+  font: 500 clamp(1.65rem, 4.2vw, 3.1rem)/1.1 var(--serif);
+  letter-spacing: -0.02em;
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+}
+.mail:hover { text-decoration-color: var(--accent); }
+
+/* Higher-opacity reading surfaces from #services through #contact */
+#services {
+  background: rgba(7, 15, 24, 0.8);
+}
+
+#proof {
+  background: rgba(11, 23, 36, 0.82);
+}
+
+#approach {
+  background: rgba(7, 15, 24, 0.8);
+}
+
+#contact {
+  background: rgba(11, 23, 36, 0.82);
+}
+
+section h2,
+section h3,
+section p,
+section b,
+section a {
+  position: relative;
+}
+
+.copy {
+  flex: none;
+  background: none;
+  border: 1px solid var(--rule);
+  color: var(--mute);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  padding: 0.45rem 1rem;
+  border-radius: 2rem;
+  cursor: pointer;
+  transition: color 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.copy:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 1.75rem;
+  font-size: var(--text-sm);
+  color: var(--mute);
+}
+.social a {
+  display: inline-block;
+  padding: 0.4rem 0;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  text-decoration-color: var(--rule);
+}
+.social a:hover { text-decoration-color: var(--accent); }
+
+/* Scroll reveals */
+@keyframes reveal {
+  from {
+    opacity: 0.65;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.js .services-grid > div.in,
+.js .approach-grid > div.in,
+.js .facts li.in,
+.js .project.in {
+  animation: reveal 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (max-width: 900px) {
+  .approach-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .work-intro,
+  .section-head,
+  .project,
+  .services-grid,
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .work-intro,
+  .section-head {
+    gap: 0.85rem;
+    margin-bottom: 2rem;
+  }
+  .project-list { gap: 2.5rem; }
+  .project { padding-top: 2.5rem; }
+  .nav-cta { display: none; }
+  section { padding: 4rem 0; }
+  .hero {
+    min-height: calc(100dvh - 4rem);
+    padding: 2rem 0 4rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-wrap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+  .contact .me-lg {
+    width: 5rem;
+    height: 5rem;
+  }
+  .mail {
+    font-size: clamp(1.4rem, 6.5vw, 1.85rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status i::after { display: none; }
+  .js .hero > *,
+  .js .services-grid > div.in,
+  .js .approach-grid > div.in,
+  .js .facts li.in,
+  .js .project.in {
+    animation: none;
+  }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#top">Skip to main content</a>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<header>
+  <div class="wrap">
+    <nav aria-label="Primary">
+      <a class="name" href="#top">Eoin McGrath</a>
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li class="nav-cta"><a href="mailto:hi@eoinmcgrath.com?subject=Project%20enquiry">Email me</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top" tabindex="-1">
+  <div class="wrap">
+    <div class="hero">
+			<p class="status">Available for contract work</p>
+			<h1>The senior developer<img class="me-inline" src="/i/profile.jpeg" width="84" height="84" alt="Portrait of Eoin McGrath">you call when it has to ship.</h1>
+      <p class="lede">Twenty years shipping web products, including a decade as a SaaS CTO. Today I take on <strong>legacy rescues, new products and complex features</strong>.</p>
+      <div class="cta">
+        <a class="btn" href="mailto:hi@eoinmcgrath.com?subject=Project%20enquiry">Email me about a project</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="work-intro">
+        <h2 id="work-title">Selected work</h2>
+        <p>A mix of recent privacy-first browser tools and a ten-year SaaS product built from scratch to acquisition.</p>
+      </div>
+
+      <div class="project-list">
+        <article class="project" aria-labelledby="beepdf-title">
+          <div class="project-media">
+            <div class="browser-shot">
+              <div class="browser-bar" aria-hidden="true">
+                <span class="browser-dots"></span>
+                <span class="browser-url">beepdf.app</span>
+              </div>
+              <img src="/i/beepdf_screenshot.webp" alt="Screenshot of the beePDF browser-based PDF toolkit" width="800" height="500" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <div class="project-body">
+            <p class="project-meta">Independent product · Recent work — Nuxt, PWA, Browser-based processing</p>
+            <h3 id="beepdf-title">beePDF</h3>
+            <p>A privacy-first PDF toolkit that runs entirely in the browser. Compare, sign and annotate documents without sending them to a server, and install it as an offline-capable app.</p>
+            <p>Built to make sophisticated document workflows run reliably on everyday devices with zero server uploads.</p>
+            <div class="project-links">
+              <a href="https://beepdf.app/" target="_blank" rel="noopener noreferrer">Explore beePDF <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project" aria-labelledby="walktober-title">
+          <div class="project-media project-media--forest">
+            <div class="browser-shot">
+              <div class="browser-bar" aria-hidden="true">
+                <span class="browser-dots"></span>
+                <span class="browser-url">walktober.eoinmcgrath.com</span>
+              </div>
+              <img src="/i/walktober.webp" alt="Walktober sticker collection" width="800" height="500" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <div class="project-body">
+            <p class="project-meta">2026 Hackathon experiment — Nuxt, ONNX, On-device AI, Offline-first</p>
+            <h3 id="walktober-title">Walktober</h3>
+            <p>A nature hunt that turns your photos into collectible stickers and matches them against quests using AI running on your device. Photos never leave the browser, and it works offline once cached.</p>
+            <p>U²-Net-P handles sticker cutouts while CLIP matches quests using build-time text embeddings so the browser only loads the vision model.</p>
+            <div class="project-links">
+              <a href="https://walktober.eoinmcgrath.com/" target="_blank" rel="noopener noreferrer">Try Walktober <span aria-hidden="true">↗</span></a>
+              <a class="secondary" href="https://github.com/eoinmcg/walktober" target="_blank" rel="noopener noreferrer">Source code <span aria-hidden="true">↗</span></a>
+              <a class="secondary" href="https://dev.to/eoinmcg/walktober-5e30" target="_blank" rel="noopener noreferrer">How I built it <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project" aria-labelledby="beacon-title">
+          <div class="project-media">
+            <img src="/i/beacon-edv4.webp" alt="Screenshot of the Beacon drag-and-drop document editor" width="800" height="500" loading="lazy" decoding="async">
+          </div>
+          <div class="project-body">
+            <p class="project-meta">Co-founder &amp; CTO · Sold 2024 — Laravel, React, Node, Infrastructure</p>
+            <h3 id="beacon-title">Beacon</h3>
+            <p>Ten years building and scaling a profitable SaaS product through to its 2024 acquisition. Owned architecture across the Laravel platform, React document editor, subscriptions, PDF generation and production infrastructure.</p>
+            <p>Customers created 200,000+ documents in the editor, and the PDF pipeline handled tens of thousands of requests a day through incremental upgrades rather than risky rewrites.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="more-work">
+        <p><strong>Award-winning front-end craft:</strong> First-place challenge winners <a href="https://eoinmcgrath.com/asteroid-day" target="_blank" rel="noopener noreferrer">World Asteroid Day</a> and <a href="https://dev.to/eoinmcg/mountains-jeb" target="_blank" rel="noopener noreferrer">pure CSS mountains</a>, plus <a href="/games">Side Quests browser games</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="services-title">How I can help</h2>
+        <p>Focused senior engineering for SaaS founders, product teams and agencies that need momentum without hiring overhead.</p>
+      </div>
+      <div class="services-grid">
+        <div>
+          <h3>Rescue and modernise a legacy app</h3>
+          <p>Upgrade old Laravel and PHP codebases, untangle front ends, add tests where they matter, and leave the code easier for the next developer.</p>
+        </div>
+        <div>
+          <h3>Build a new product or MVP</h3>
+          <p>From scoping to a deployed, billable product. Laravel, Vue, React or Nuxt, with Stripe, auth and dashboards done properly.</p>
+        </div>
+        <div>
+          <h3>Extra senior capacity for agencies</h3>
+          <p>Drop in on a client project, take a hard feature end to end, or review architecture before it becomes expensive.</p>
+        </div>
+        <div>
+          <h3>Complex features and integrations</h3>
+          <p>Browser-side processing, document workflows, performance problems and infrastructure work — the tricky pieces that need focused engineering.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="proof" aria-labelledby="proof-title">
+    <div class="wrap">
+      <h2 id="proof-title" class="sr-only">Experience and track record</h2>
+      <p class="big">I've built small experiments and long-lived products. The through-line is making sensible technical decisions, shipping things people can use, and keeping them working.</p>
+      <ul class="facts">
+        <li><b>20+ years</b>building web products and production systems</li>
+        <li><b>10 years</b>as co-founder and CTO of Beacon, through its 2024 sale</li>
+        <li><b>200,000+</b>documents made using the Beacon editor I led</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="approach" aria-labelledby="approach-title">
+    <div class="wrap">
+      <h2 id="approach-title">How we’d work</h2>
+      <div class="approach-grid">
+        <div>
+          <h3>Short, defined engagements</h3>
+          <p>Typically a few weeks to a few months. We agree the scope on a call, then I send a plan and an estimate before any work begins.</p>
+        </div>
+        <div>
+          <h3>Direct communication</h3>
+          <p>You talk to the person doing the work. Regular updates, small deploys, and code you own from day one.</p>
+        </div>
+        <div>
+          <h3>Clean handover</h3>
+          <p>Documented architecture, tests on critical paths, and zero lock-in so your team can maintain everything smoothly.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact" aria-labelledby="contact-title">
+    <div class="wrap contact-wrap">
+      <img class="me-lg" src="/i/profile.jpeg" width="104" height="104" alt="Portrait of Eoin McGrath" loading="lazy" decoding="async">
+      <div>
+        <h2 id="contact-title">Have a project in mind?</h2>
+        <p class="note">Have an ageing application, a new product in mind or a difficult feature to untangle? Send me a few details and a rough timeframe. Based in Europe with easy overlap across UK and US East Coast hours; I usually reply within a day.</p>
+        <div class="contact-actions">
+          <a class="mail" href="mailto:hi@eoinmcgrath.com?subject=Project%20enquiry">hi@eoinmcgrath.com</a>
+          <button class="copy" type="button" aria-label="Copy email address">Copy</button>
+          <span class="sr-only" id="copy-status" role="status" aria-live="polite"></span>
+        </div>
+        <div class="social">
+          <a href="https://www.linkedin.com/in/eoinmcg/">LinkedIn</a>
+          <a href="https://github.com/eoinmcg">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Eoin McGrath</span>
+    <span>Currently building privacy-first web tools · <a href="/games">Side Quests</a></span>
+  </div>
+</footer>
+
+<script>
+/* Optional decorative WebGL wave field. The page works without Three.js or WebGL. */
+(function () {
+  'use strict';
+  var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var compact = window.matchMedia('(max-width: 760px)');
+  if (motion.matches || compact.matches) return;
+
+  function init() {
+    if (!window.THREE || motion.matches || compact.matches) return;
+    var THREE = window.THREE;
+    var canvas = document.getElementById('bg');
+    if (!canvas) return;
+    var renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: window.devicePixelRatio < 2, alpha: true });
+    } catch (error) {
+      return;
+    }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    var scene = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+    var css = getComputedStyle(document.documentElement);
+    var col = new THREE.Color(css.getPropertyValue('--line').trim() || '#8ecae6');
+    var accentCol = new THREE.Color(css.getPropertyValue('--accent').trim() || '#f0709f');
+    var bgCol = new THREE.Color(css.getPropertyValue('--bg').trim() || '#0e1d2b');
+    scene.fog = new THREE.Fog(bgCol, 6.5, 18);
+
+    var group = new THREE.Group();
+    var CX = 120, CZ = 70, SP = 0.24, N = CX * CZ;
+    var pos = new Float32Array(N * 3);
+    for (var zi = 0; zi < CZ; zi++) {
+      for (var xi = 0; xi < CX; xi++) {
+        var id = (zi * CX + xi) * 3;
+        pos[id] = (xi - CX / 2) * SP + (Math.random() - 0.5) * 0.08;
+        pos[id + 2] = (zi - CZ / 2) * SP + (Math.random() - 0.5) * 0.08;
+      }
+    }
+    var geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    group.add(new THREE.Points(geo, new THREE.PointsMaterial({
+      color: col, size: 0.034, transparent: true, opacity: 0.68, depthWrite: false
+    })));
+
+    var rows = [], ROWSTEP = 8;
+    for (var rz = 4; rz < CZ; rz += ROWSTEP) {
+      var lg = new THREE.BufferGeometry();
+      lg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(CX * 3), 3));
+      var isAccentRow = rz === 36;
+      var ln = new THREE.Line(lg, new THREE.LineBasicMaterial({
+        color: isAccentRow ? accentCol : col,
+        transparent: true,
+        opacity: isAccentRow ? 0.34 : 0.24,
+        depthWrite: false
+      }));
+      group.add(ln);
+      rows.push({ z: rz, line: ln });
+    }
+    scene.add(group);
+    group.rotation.y = -0.24;
+
+    var ray = new THREE.Raycaster();
+    var plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+    var hit = new THREE.Vector3();
+    var ndc = new THREE.Vector2();
+    var px = 0, pz = -99, gx = 0, gz = -99;
+    var mx = 0, my = 0, tx = 0, ty = 0, scrollY = 0;
+
+    function heightAt(x, z, t) {
+      var waves = Math.sin(x * 0.45 + t * 0.32) * 0.58
+        + Math.sin(z * 0.62 - t * 0.26 + x * 0.18) * 0.48
+        + Math.sin((x + z) * 0.26 + t * 0.18) * 0.62
+        + Math.sin(x * 1.1 - z * 0.8 + t * 0.42) * 0.14;
+      var ripple = Math.exp(-((x - px) * (x - px) + (z - pz) * (z - pz)) * 0.65) * 0.65;
+      return waves * 0.64 + ripple;
+    }
+
+    function update(t) {
+      for (var i = 0; i < N; i++) {
+        var j = i * 3;
+        pos[j + 1] = heightAt(pos[j], pos[j + 2], t);
+      }
+      geo.attributes.position.needsUpdate = true;
+      for (var r = 0; r < rows.length; r++) {
+        var a = rows[r].line.geometry.attributes.position;
+        var zz = (rows[r].z - CZ / 2) * SP;
+        for (var c = 0; c < CX; c++) {
+          var xx = (c - CX / 2) * SP;
+          a.setXYZ(c, xx, heightAt(xx, zz, t) + 0.012, zz);
+        }
+        a.needsUpdate = true;
+      }
+    }
+
+    function resize() {
+      var w = window.innerWidth, h = window.innerHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / Math.max(h, 1);
+      camera.updateProjectionMatrix();
+      group.scale.setScalar(w / Math.max(h, 1) > 1.1 ? 1 : 0.85);
+    }
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+    window.addEventListener('pointermove', function (e) {
+      tx = e.clientX / window.innerWidth - 0.5;
+      ty = e.clientY / window.innerHeight - 0.5;
+      ndc.set(tx * 2, -ty * 2);
+      ray.setFromCamera(ndc, camera);
+      if (ray.ray.intersectPlane(plane, hit)) {
+        group.worldToLocal(hit);
+        gx = hit.x;
+        gz = hit.z;
+      }
+    }, { passive: true });
+    window.addEventListener('scroll', function () {
+      scrollY = window.scrollY / Math.max(window.innerHeight, 1);
+    }, { passive: true });
+
+    var animationId = 0, lastDraw = 0;
+    function frame(timestamp) {
+      animationId = requestAnimationFrame(frame);
+      if (timestamp - lastDraw < 33) return;
+      lastDraw = timestamp;
+      mx += (tx - mx) * 0.06;
+      my += (ty - my) * 0.06;
+      px += (gx - px) * 0.16;
+      pz += (gz - pz) * 0.16;
+      update(timestamp / 1000);
+      camera.position.set(mx * 0.95, 3.35 - my * 0.5 - scrollY * 0.65, 8.8);
+      camera.lookAt(0, 0.25, 0);
+      renderer.render(scene, camera);
+    }
+
+    function setRunning() {
+      var shouldRun = !document.hidden && !motion.matches && !compact.matches;
+      if (shouldRun && !animationId) {
+        lastDraw = 0;
+        animationId = requestAnimationFrame(frame);
+        canvas.classList.add('on');
+      } else if (!shouldRun && animationId) {
+        cancelAnimationFrame(animationId);
+        animationId = 0;
+      }
+      if (!shouldRun) canvas.classList.remove('on');
+    }
+    document.addEventListener('visibilitychange', setRunning);
+    compact.addEventListener('change', setRunning);
+    motion.addEventListener('change', setRunning);
+    setRunning();
+  }
+
+  function loadEffect() {
+    if (motion.matches || compact.matches) return;
+    var s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+    s.async = true;
+    s.onload = init;
+    document.head.appendChild(s);
+  }
+  if (document.readyState === 'complete') loadEffect();
+  else window.addEventListener('load', loadEffect, { once: true });
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+  function updateHeaderSurface() {
+    document.body.classList.toggle('scrolled', window.scrollY > 2);
+  }
+  updateHeaderSurface();
+  window.addEventListener('scroll', updateHeaderSurface, { passive: true });
+
+  var hero = document.querySelector('.hero');
+  if (hero && 'IntersectionObserver' in window) {
+    var heroObserver = new IntersectionObserver(function (entries) {
+      document.body.classList.toggle('past', !entries[0].isIntersecting);
+    });
+    heroObserver.observe(hero);
+  }
+
+  var button = document.querySelector('.copy');
+  var email = document.querySelector('.mail');
+  var status = document.getElementById('copy-status');
+  if (button && email) {
+    var resetHandle;
+    function announce(message, text) {
+      button.textContent = text;
+      if (status) status.textContent = message;
+      clearTimeout(resetHandle);
+      resetHandle = setTimeout(function () { button.textContent = 'Copy'; }, 2000);
+    }
+    function fallbackCopy(address) {
+      var input = document.createElement('textarea');
+      input.value = address;
+      input.setAttribute('readonly', '');
+      input.style.position = 'fixed';
+      input.style.opacity = '0';
+      document.body.appendChild(input);
+      input.select();
+      var succeeded = false;
+      try { succeeded = document.execCommand('copy'); } catch (error) { /* Not supported. */ }
+      document.body.removeChild(input);
+      if (succeeded) {
+        announce('Email address copied to clipboard.', 'Copied');
+      } else {
+        var range = document.createRange();
+        range.selectNodeContents(email);
+        var selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        announce('Email address selected. Copy it with your keyboard.', 'Selected');
+      }
+    }
+    button.addEventListener('click', function () {
+      var address = email.textContent.trim();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(address).then(function () {
+          announce('Email address copied to clipboard.', 'Copied');
+        }).catch(function () { fallbackCopy(address); });
+      } else {
+        fallbackCopy(address);
+      }
+    });
+  }
+
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var items = document.querySelectorAll('.services-grid > div, .approach-grid > div, .facts li, .project');
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('in');
+        revealObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
+    items.forEach(function (item) { revealObserver.observe(item); });
+  }
+})();
+
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var el = document.querySelector('.status');
+  if (!el) return;
+  var text = el.textContent.trim();
+  el.setAttribute('aria-label', text);
+  el.textContent = '';
+  Array.from(text).forEach(function (char, idx) {
+    var span = document.createElement('span');
+    span.className = 'ch';
+    span.style.setProperty('--i', idx);
+    span.setAttribute('aria-hidden', 'true');
+    span.textContent = char;
+    el.appendChild(span);
+  });
+})();
+</script>
+</body>
+</html>
