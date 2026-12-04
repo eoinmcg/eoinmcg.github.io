@@ -60,15 +60,22 @@
 }
 </script>
 
-<link
-  rel="preload"
-  href="/fonts/bricolage.woff2"
-  as="font"
-  type="font/woff2"
-  crossorigin
->
+<link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin >
+<link rel="preload" href="/fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/base.css">
 <style>
+@font-face {
+  font-family: "Hanken Fallback";
+  src: local("Helvetica Neue"), local("Helvetica"), local("Arial");
+  size-adjust: 101%;
+  ascent-override: 96%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+body {
+  font: 400 var(--text-body)/1.6 "Hanken Grotesk", "Hanken Fallback", system-ui, -apple-system, sans-serif;
+}
 /* Homepage layout, WebGL stage, and strict 3-size body scale */
 body::before {
   content: "";
@@ -134,27 +141,25 @@ nav .nav-cta a:hover { color: var(--ink); }
 .status .ch {
   display: inline-block;
   white-space: pre;
+  color: var(--ink);
+  opacity: 0.72;
   transform-origin: 50% 65%;
-  will-change: transform, text-shadow, color;
-  animation: char-ripple 7s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  animation: char-ripple 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
   animation-delay: calc(var(--i, 0) * 45ms);
 }
 
 @keyframes char-ripple {
   0%, 78% {
-    color: var(--mute);
+    opacity: 0.72;
     transform: scale(1);
-    text-shadow: 0 0 0 rgba(142, 202, 230, 0);
   }
   84% {
-    color: var(--ink);
+    opacity: 1;
     transform: scale(1.08);
-    text-shadow: 0 0 12px rgba(142, 202, 230, 0.55);
   }
   92%, 100% {
-    color: var(--mute);
+    opacity: 0.72;
     transform: scale(1);
-    text-shadow: 0 0 0 rgba(142, 202, 230, 0);
   }
 }
 
@@ -652,7 +657,6 @@ section a {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .status i::after { display: none; }
   .js .hero > *,
   .js .services-grid > div.in,
   .js .approach-grid > div.in,
@@ -1093,16 +1097,23 @@ section a {
   var el = document.querySelector('.status');
   if (!el) return;
   var text = el.textContent.trim();
-  el.setAttribute('aria-label', text);
   el.textContent = '';
+
+  var sr = document.createElement('span');
+  sr.className = 'sr-only';
+  sr.textContent = text;
+  el.appendChild(sr);
+
+  var visual = document.createElement('span');
+  visual.setAttribute('aria-hidden', 'true');
   Array.from(text).forEach(function (char, idx) {
     var span = document.createElement('span');
     span.className = 'ch';
     span.style.setProperty('--i', idx);
-    span.setAttribute('aria-hidden', 'true');
     span.textContent = char;
-    el.appendChild(span);
+    visual.appendChild(span);
   });
+  el.appendChild(visual);
 })();
 </script>
 </body>
